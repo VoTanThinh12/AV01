@@ -1,0 +1,23 @@
+{
+  "name": "plate-cira",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3100",
+    "api": "node server.cjs",
+    "flow": "node-red --userDir ./red --settings ./red/settings.js"
+  },
+  "dependencies": {
+    "@nestjs/core": "^11",
+    "@nestjs/common": "^11",
+    "@nestjs/platform-express": "^11",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
+    "pg": "^8",
+    "mqtt": "^5",
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19",
+    "lucide-react": "^0.560.0"
+  }
+}

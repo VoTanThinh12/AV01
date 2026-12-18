@@ -1,0 +1,59 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f9;color:#172637;font:15px Arial,sans-serif}
+button,a,strong,nav,header,.row,.heading,.camtop,.status,.search,.camtop span{display:flex;align-items:center;gap:9px}
+button,a{font:600 14px Arial;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:9px;border-radius:8px}
+button:hover,a:hover{background:#879db229}
+button svg,a svg,.metrics svg,.search svg{width:18px;height:18px}
+header,.row,.heading,.camtop,.status{justify-content:space-between}
+header{background:#0b2032;color:#bcc9d3;padding:0 6vw;min-height:72px}
+strong{font-size:23px;color:white;letter-spacing:-1px}
+strong svg{color:#54dfca;width:33px;height:33px}
+nav button{padding:14px 20px}
+.selected{background:#203e50;color:#78f2d6}
+main{width:min(1150px,91vw);margin:36px auto}
+small{font-weight:bold;color:#63768a;font-size:12px}
+.heading small{letter-spacing:1.5px;color:#14766c}
+h1{margin:7px 0 0;letter-spacing:-1px;font-size:32px}
+h2{margin:0;font-size:26px}
+.primary,.controls button{background:#067968;color:white;padding:14px 19px}
+.primary:hover,.controls button:hover{background:#08564e}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;margin-top:25px}
+section,form{border:1px solid #dfe6ed;border-radius:17px;background:white;overflow:hidden}
+.camera{min-height:415px;position:relative;background:radial-gradient(ellipse at center,#1d4052,transparent 75%),repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 38px),repeating-linear-gradient(#ffffff08 0 1px,transparent 1px 38px),#0a1d2e;color:white}
+video,canvas{position:absolute;width:100%;height:100%;object-fit:contain}
+.target{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);color:#7292a6}
+.camtop,.controls{position:absolute;left:20px;right:20px;top:18px}
+.camtop span,.controls small{background:#071522db;color:white;font:13px monospace;padding:8px 12px;border-radius:8px}
+.controls{top:auto;bottom:28px;display:grid;justify-items:center;gap:10px}
+aside{display:grid;gap:16px}
+.gate,.metrics,.table>.row{padding:22px}
+b{font-size:16px}
+.allow,.deny,.review{display:inline-block;font-size:13px;border-radius:7px;font-weight:bold;padding:6px 10px;background:#d8f7ea;color:#067151}
+.deny{background:#ffebe6;color:#ad412d}
+.review{background:#fff1cb;color:#815200}
+.road{height:134px;position:relative;margin:12px 0;background:linear-gradient(transparent 87%,#dae3e9 87% 90%,transparent 90%)}
+.pole,.light,.arm{position:absolute;left:12%;bottom:11%;background:#213f52}
+.pole{height:66px;width:36px;border-radius:7px 7px 1px 1px;box-shadow:inset -8px 0 #122637}
+.arm{width:76%;height:15px;bottom:45%;left:17%;border:2px solid #adbdc7;border-radius:4px;background:repeating-linear-gradient(115deg,#fff 0 25px,#ef654c 25px 50px);transform-origin:left center;transition:.6s}
+.opened .arm{transform:rotate(-22deg);width:55%}
+.light{width:12px;height:12px;background:#ff846a;border-radius:50%;margin:0 0 14px 11px}
+.opened .light,.green{background:#12c498}
+.metrics,.status{display:flex;gap:12px}
+.metrics div{flex:1;color:#567}
+.metrics div+div{border-left:1px solid #ddd;padding-left:20px}
+.metrics svg{vertical-align:middle;color:#008975}
+.metrics h2{color:#172637;margin-top:10px}
+.status{padding:0 10px}
+i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#e67b6c;margin-right:6px}
+.table{margin-top:22px}
+.table button{color:#007569}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}
+td,th{padding:15px 22px;border-top:1px solid #edf0f4}
+th{font-size:13px;color:#607387;background:#f8fafb}
+p{text-align:center;color:#617388;margin:32px}
+.shade{position:fixed;inset:0;background:#02122499;display:grid;place-items:center}
+form{padding:28px;width:min(410px,94vw);display:grid;gap:24px}
+input:not([type=checkbox]){padding:12px;width:100%;border:1px solid #cad7df;border-radius:7px;font-size:16px;margin-top:6px}
+form p{color:#ac3f2e;margin:0}
+@media(max-width:790px){header{flex-wrap:wrap;padding:14px}nav{order:3;width:100%;justify-content:space-between}nav button{padding:10px 6px;font-size:12px}.grid{grid-template-columns:1fr}.camera{min-height:320px}.heading h1{font-size:23px}.primary{padding:12px}.row{flex-wrap:wrap}main{margin:22px auto}.heading small{font-size:10px}}
