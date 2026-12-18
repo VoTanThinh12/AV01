@@ -1,0 +1,11 @@
+.venv/
+.runtime/
+.env
+node_modules/
+.next/
+red/.*
+red/lib/
+red/context/
+red/node_modules/
+*.log
+__pycache__/

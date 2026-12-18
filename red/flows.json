@@ -1,0 +1,130 @@
+[
+  {
+    "id": "gate",
+    "type": "tab",
+    "label": "Cổng mô phỏng"
+  },
+  {
+    "id": "local",
+    "type": "mqtt-broker",
+    "name": "Mosquitto",
+    "broker": "127.0.0.1",
+    "port": "18883",
+    "clientid": "plate-red",
+    "protocolVersion": "4",
+    "cleansession": true,
+    "keepalive": "30",
+    "birthTopic": "plate/status",
+    "birthQos": "1",
+    "birthPayload": "online",
+    "birthRetain": true,
+    "willTopic": "plate/status",
+    "willQos": "1",
+    "willPayload": "offline",
+    "willRetain": true,
+    "closeTopic": "plate/status",
+    "closePayload": "offline",
+    "closeRetain": true
+  },
+  {
+    "id": "in",
+    "type": "http in",
+    "name": "Nhận biển",
+    "x": 110,
+    "y": 100,
+    "z": "gate",
+    "wires": [
+      [
+        "stamp"
+      ]
+    ],
+    "url": "/scan",
+    "method": "post"
+  },
+  {
+    "id": "stamp",
+    "type": "function",
+    "name": "Đánh dấu thời gian",
+    "x": 330,
+    "y": 100,
+    "z": "gate",
+    "wires": [
+      [
+        "publish"
+      ],
+      [
+        "ack"
+      ]
+    ],
+    "outputs": 2,
+    "func": "const p = msg.payload;\nif (!p || typeof p.plate !== 'string' || typeof p.id !== 'string') {\n    msg.statusCode = 400;\n    return [null,msg];\n}\nmsg.statusCode = 202;\nreturn [{payload:{...p, at:Date.now()}},msg];"
+  },
+  {
+    "id": "publish",
+    "type": "mqtt out",
+    "name": "Lượt quét",
+    "x": 600,
+    "y": 80,
+    "z": "gate",
+    "wires": [],
+    "broker": "local",
+    "qos": "1",
+    "retain": "false",
+    "topic": "plate/scan"
+  },
+  {
+    "id": "ack",
+    "type": "http response",
+    "name": "Phản hồi",
+    "x": 600,
+    "y": 140,
+    "z": "gate",
+    "wires": []
+  },
+  {
+    "id": "decision",
+    "type": "mqtt in",
+    "name": "Quyết định",
+    "x": 110,
+    "y": 240,
+    "z": "gate",
+    "wires": [
+      [
+        "sim"
+      ]
+    ],
+    "broker": "local",
+    "qos": "1",
+    "retain": "false",
+    "topic": "plate/decision",
+    "datatype": "json"
+  },
+  {
+    "id": "sim",
+    "type": "function",
+    "name": "Mô phỏng 4 giây",
+    "x": 345,
+    "y": 240,
+    "z": "gate",
+    "wires": [
+      [
+        "state"
+      ]
+    ],
+    "outputs": 1,
+    "func": "const p = msg.payload;\nconst now = Date.now();\nif (!p || p.until < now || msg.retain) return;\nconst seen = (context.get('seen') || []).filter(item=>item.until>now);\nif (seen.some(item=>item.id===p.id)) return;\nseen.push({id:p.id,until:p.until});\ncontext.set('seen',seen);\nconst open = p.decision === 'allow';\nif (open) {\n    node.status({fill:'green',shape:'dot',text:'Mở'});\n    setTimeout(()=>{\n        node.send({payload:{id:p.id,state:'closed'}});\n        node.status({fill:'grey',shape:'ring',text:'Đóng'});\n    },4000);\n}\nreturn {payload:{id:p.id,state:open?'open':'closed'}};"
+  },
+  {
+    "id": "state",
+    "type": "mqtt out",
+    "name": "Trạng thái cổng",
+    "x": 615,
+    "y": 240,
+    "z": "gate",
+    "wires": [],
+    "broker": "local",
+    "qos": "1",
+    "retain": "false",
+    "topic": "plate/gate"
+  }
+]
